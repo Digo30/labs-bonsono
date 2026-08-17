@@ -1,0 +1,25 @@
+services:
+  labs-bonsono:
+    build: .
+    container_name: labs-bonsono
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      APP_URL: https://labs.grupobonsono.com.br
+      ADMIN_EMAIL: marketing@bonsonocolchoes.com.br
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    volumes:
+      - labs_bonsono_uploads:/app/public/uploads
+      - labs_bonsono_scheduler:/app/data
+
+volumes:
+  labs_bonsono_uploads:
+  labs_bonsono_scheduler:

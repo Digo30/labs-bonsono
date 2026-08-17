@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Firebase Storage is no longer used by this app — media is now stored
+    // and served directly from your own VPS (see server.ts /api/upload and
+    // /uploads). Everything is denied here as a safety default; if you ever
+    // publish these rules to Firebase, nothing will be publicly writable.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

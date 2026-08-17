@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "FollowerHistory": {
+      "title": "Follower History",
+      "description": "Daily snapshots of follower counts for Instagram accounts",
+      "type": "object",
+      "properties": {
+        "ig_user_id": {
+          "type": "string",
+          "description": "The Instagram Business Account ID"
+        },
+        "followers_count": {
+          "type": "number",
+          "description": "Total followers at the time of snapshot"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the snapshot (YYYY-MM-DD)"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Server timestamp of when the snapshot was recorded"
+        }
+      },
+      "required": ["ig_user_id", "followers_count", "date", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/followers_history/{historyId}": {
+      "schema": "FollowerHistory",
+      "description": "Collection storing daily follower snapshots"
+    }
+  }
+}

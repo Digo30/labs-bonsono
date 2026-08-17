@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Follower History
+    match /followers_history/{historyId} {
+      // For now, allow internal backend operations or simple authenticated reads if needed.
+      // But since we want to be secure, restrict strictly.
+      // In a real-world scenario, the backend would use firebase-admin.
+      // If the backend used the web SDK, it might be passing a token or just not rules-checked.
+      allow read, write: if request.auth != null; 
+    }
+  }
+}
